@@ -27,4 +27,4 @@ La délimitation s'appui sur les travaux liminaires mis en place pour mon projet
 
 **Perspectives :**
 
-délimitation précises des références bibliographiques.
+délimitation précise des références bibliographiques.
