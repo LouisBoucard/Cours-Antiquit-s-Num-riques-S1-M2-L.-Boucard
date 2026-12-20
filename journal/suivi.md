@@ -23,7 +23,7 @@ Le projet est d'analyser un ensemble de passages issus des œuvres des deux aute
 
 **Observations et justifications :**
 
-La délimitation s'appui sur les travaux liminaires mis en place pour mon projet de mémoire.
+La délimitation s'appuie sur les travaux liminaires mis en place pour mon projet de mémoire.
 
 **Perspectives :**
 
