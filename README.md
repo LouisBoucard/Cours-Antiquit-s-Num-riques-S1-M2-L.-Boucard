@@ -53,3 +53,14 @@ Pour chaque nom de variable ou entête de colonne, indiquer :
 
 ## Informations additionnelles : 
 <Toute information que vous jugez utile pour mieux comprendre le fichier>
+ 
+ ## Sources antiques et éditions utilisées
+
+Le corpus repose sur deux biographies de Suétone, *Vie de Néron* et *Vie de Vespasien*, tirées des éditions de la Collection des universités de France, publiées aux Belles Lettres.
+
+Les textes latins et les traductions françaises sont établis par Henri Ailloud.
+
+- **Néron :** SUÉTONE, *Vies des douze Césars*, tome II : *Tibère, Caligula, Claude, Néron*, texte établi et traduit par Henri Ailloud, Paris, Les Belles Lettres, 1931.
+- **Vespasien :** SUÉTONE, *Vies des douze Césars*, tome III : *Galba, Othon, Vitellius, Vespasien, Titus, Domitien*, texte établi et traduit par Henri Ailloud, Paris, Les Belles Lettres, 1964.
+
+Les références aux textes antiques suivent la division interne des biographies (chapitres et, lorsque nécessaire, paragraphes).
