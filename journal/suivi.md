@@ -7,7 +7,7 @@
 
 Ce journal de bord documente les différentes étapes de constitution d'un corpus numérique comparatif consacré aux représentations de Néron et de Vespasien chez Suétone et Tacite.
 
-Le projet est d'analyser un ensemble de passages issus des œuvres des deux auteurs, en s'appuyan sur les méthodes de structuration documentaire, le balisage TEI et les outils d'IAG.
+Le projet est d'analyser un ensemble de passages issus des œuvres des deux auteurs, en s'appuyant sur les méthodes de structuration documentaire, le balisage TEI et les outils d'IAG.
 
 ## Historique des opérations
 
@@ -101,7 +101,7 @@ Les textes latins ont été transcrits et vérifiés à partir des éditions uti
 
 Le corpus de Tacite est désormais constitué et encodé. Les deux fichiers XML réunissent ainsi seize unités d'extraits, réparties également entre les deux auteurs et entre les deux empereurs étudiés.
 
-## 24 décembre 2026 — Finalisation de la documentation au format CSV.
+## 23 décembre 2026 — Finalisation de la documentation au format CSV.
 
 Après la constitution des deux corpus XML-TEI consacrés à Suétone et à Tacite, le fichier `corpus_comparatif.csv` a été renseigné afin de disposer d'un index transversal des seize extraits.
 
