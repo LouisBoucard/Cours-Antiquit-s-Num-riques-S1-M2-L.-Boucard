@@ -114,3 +114,31 @@ Les vérifications philologiques et bibliographiques des deux corpus ont été a
 Enfin, le fichier `README.md` a été repris afin de présenter l'organisation du dépôt, les sources bibliographiques, les choix méthodologiques, les formats de données et les opérations réalisées. La contribution de Mistral à l'élaboration de l'encodage XML-TEI y est explicitement mentionnée, en distinguant cette assistance du travail de vérification et de correction humaine.
 
 À ce stade, le corpus comparatif, son index CSV et sa documentation générale sont constitués.
+
+## 23 décembre 2026 — Diagnostic du dépôt et création du visualiseur HTML
+
+### Diagnostic des fichiers
+
+Un diagnostic complet de chaque fichier du dépôt a été réalisé :
+
+- `README.md` : documentation générale complète, mais les noms de fichiers mentionnés (`corpus_suetone.xml`, `corpus_tacite.xml`) ne correspondent pas aux noms réels (`coprus_Suétone.xml` avec une coquille « coprus » et un accent, `corpus_Tacite.xml` avec une majuscule).
+- `data/corpus_Tacite.xml` : corpus TEI P5 bien structuré (8 extraits Tacite).
+- `data/coprus_Suétone.xml` : corpus TEI P5 bien structuré (8 extraits Suétone), mais le nom de fichier comporte une coquille (« coprus » au lieu de « corpus ») et un caractère accentué.
+- `data/corpus_comparatif.csv` : index tabulaire des 16 extraits ; les colonnes `traduction`, `commentaire`, `certitude` et `sous_categorie` sont vides.
+- `prompts/` et `journal/suivi.md` : documentation des opérations assistées par IA et suivi chronologique, en bon état.
+
+### Création du visualiseur HTML
+
+Un fichier `visualiseur.html` a été créé à la racine du dépôt. Il permet :
+
+- d'afficher les seize extraits du corpus sous forme de cartes agencées, filtrables par auteur, empereur et thème ;
+- d'établir par **survol de souris** des **références intertextuelles** : le tooltip affiche les extraits liés par le même empereur et des thèmes communs, chez l'autre auteur (Suétone ↔ Tacite) ;
+- de déplier le texte intégral d'un extrait par clic.
+
+Les données sont embarquées en JSON dans le fichier HTML, ce qui rend la page autonome (aucun serveur requis). La page s'ouvre directement dans un navigateur.
+
+### Perspectives
+
+- Corriger la coquille dans le nom `coprus_Suétone.xml` et harmoniser les noms de fichiers avec le README.
+- Renseigner les colonnes vides du CSV (traduction, commentaire, certitude).
+- Éventuellement charger les données depuis les fichiers XML/CSV plutôt que de les embarquer, pour garantir la synchronisation.
