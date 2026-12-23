@@ -54,7 +54,7 @@
     .legend strong { color: #3d2b1f; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
       gap: 1.5rem;
     }
     .card {
@@ -62,14 +62,10 @@
       border: 1px solid #d4c9b8;
       border-radius: 8px;
       padding: 1.2rem;
-      cursor: pointer;
-      transition: box-shadow 0.2s, transform 0.2s;
+      transition: box-shadow 0.2s;
       position: relative;
     }
-    .card:hover {
-      box-shadow: 0 4px 16px rgba(61, 43, 31, 0.25);
-      transform: translateY(-2px);
-    }
+    .card:hover { box-shadow: 0 4px 16px rgba(61, 43, 31, 0.18); }
     .card.neron { border-left: 4px solid #8b2e2e; }
     .card.vespasien { border-left: 4px solid #2e5d8b; }
     .card .meta {
@@ -91,14 +87,18 @@
     .badge.auteur-tacite { background: #d8e4f0; color: #2e4a6b; }
     .badge.emp-neron { background: #f0d8d8; color: #8b2e2e; }
     .badge.emp-vespasien { background: #d8e8f0; color: #2e5d8b; }
-    .card .ref {
+    .ref {
       font-size: 0.8rem;
-      color: #777;
+      color: #555;
       font-style: italic;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+      cursor: help;
     }
+    .ref:hover { color: #3d2b1f; }
     .card h3 {
       font-size: 1rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
       color: #3d2b1f;
     }
     .card .theme {
@@ -106,20 +106,38 @@
       color: #666;
       margin-bottom: 0.6rem;
     }
-    .card .texte {
-      font-size: 0.85rem;
+    .texte-bloc {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      cursor: pointer;
+      border-top: 1px solid #eee4d4;
+      padding-top: 0.6rem;
+    }
+    .texte-bloc:hover .langue-label { color: #3d2b1f; }
+    .langue-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #999;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+    .texte {
+      font-size: 0.8rem;
       color: #444;
-      max-height: 80px;
+      max-height: 110px;
       overflow: hidden;
       position: relative;
     }
-    .card .texte::after {
+    .texte::after {
       content: '';
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      height: 30px;
+      height: 24px;
       background: linear-gradient(transparent, #fff);
     }
+    .traduction { font-size: 0.8rem; color: #5a4a38; font-style: italic; }
     .tooltip {
       position: fixed;
       background: #3d2b1f;
@@ -149,6 +167,81 @@
     .tooltip .lien-item .lien-ref { font-weight: bold; color: #fff; }
     .tooltip .lien-item .lien-theme { font-size: 0.75rem; opacity: 0.8; font-style: italic; }
     .tooltip .aucun-lien { opacity: 0.6; font-style: italic; }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 22, 16, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: 1.5rem;
+    }
+    .overlay.visible { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.8rem;
+      position: relative;
+    }
+    .modal .fermer {
+      position: absolute;
+      top: 0.8rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #3d2b1f;
+    }
+    .modal h2 { color: #3d2b1f; font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .modal .ref-complete { font-size: 0.85rem; color: #777; font-style: italic; margin-bottom: 1.2rem; }
+    .modal .colonnes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .modal h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #999;
+      margin-bottom: 0.4rem;
+    }
+    .modal .latin { font-size: 0.9rem; color: #333; }
+    .modal .trad { font-size: 0.9rem; color: #5a4a38; font-style: italic; }
+    .modal .mention-mistral {
+      font-size: 0.75rem;
+      color: #8b2e2e;
+      font-style: normal;
+      margin-top: 0.4rem;
+    }
+    .modal .analyse label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #999;
+      margin-bottom: 0.4rem;
+    }
+    .modal .analyse textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid #d4c9b8;
+      border-radius: 6px;
+      padding: 0.6rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      background: #fdfaf4;
+    }
+    .modal .analyse textarea:focus { outline: 2px solid #3d2b1f; }
+    .modal .sauvegarde { font-size: 0.75rem; color: #2e7d32; margin-top: 0.3rem; min-height: 1em; }
     footer {
       text-align: center;
       padding: 2rem;
@@ -156,6 +249,9 @@
       font-size: 0.85rem;
       border-top: 1px solid #d4c9b8;
       margin-top: 2rem;
+    }
+    @media (max-width: 700px) {
+      .texte-bloc, .modal .colonnes { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -187,37 +283,77 @@
 
   <main>
     <div class="legend">
-      <strong>Mode d'emploi :</strong> Survolez une carte pour afficher les références intertextuelles
-      (extraits liés par le même empereur et des thèmes communs, chez l'autre auteur). Cliquez pour déplier le texte complet.
+      <strong>Mode d'emploi :</strong>
+      Survolez la <em>référence complète</em> d'un extrait (ex. « Vie de Néron, 15, 3-4 ») pour afficher les références intertextuelles.
+      Cliquez sur le <em>texte latin / traduction</em> pour ouvrir la fenêtre d'analyse (latin, traduction Mistral, espace d'analyse à compléter).
+      Les analyses sont enregistrées localement dans votre navigateur.
     </div>
     <div class="grid" id="grid"></div>
   </main>
 
   <div class="tooltip" id="tooltip"></div>
 
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal"></div>
+  </div>
+
   <footer>
-    Corpus constitué dans le cadre du cours « Antiquités numériques » (M2, L. Boucard) — Dépôt GitHub : LouisBoucard/Cours-Antiquit-s-Num-riques-S1-M2-L.-Boucard
+    Corpus constitué dans le cadre du cours « Antiquités numériques » (M2, L. Boucard) — Dépôt GitHub : LouisBoucard/Cours-Antiquit-s-Num-riques-S1-M2-L.-Boucard<br>
+    Traductions françaises proposées avec l'assistance de Mistral, à relire et valider philologiquement.
   </footer>
 
   <script>
     // ===== DONNÉES DU CORPUS (issues de data/corpus_comparatif.csv et des XML-TEI) =====
+    // Les traductions françaises sont des propositions réalisées avec l'assistance de Mistral.
     const CORPUS = [
-      { id: 'suet_neron_01', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: 'I, 1, 3 ; I, 1, 6', empereur: 'Néron', theme: 'Caractérisation morale', categorie: 'la famille de Néron et ses ancêtres', texte: "Functi autem consulatus septem, triumpho censuraque duplici et inter patricios adlecti perseuerauerunt omnes in eodem cognomine. Pluris e familia cognosci referre arbitror, quo facilius appareat ita degenerasse a suorum uirtutibus Nero, ut tamen uitia cuiusque quasi tradita et ingentia rettulerit." },
-      { id: 'suet_neron_02', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '15, 3-4', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'les pratiques de délibération et le Sénat', texte: "(3) Quotiens autem ad consultandum secederet, neque in commune quicquam neque propalam deliberabat, sed et conscriptas ab uno quoque sententias tacitus ac secreto legens, quod ipsi libuisset perinde atque pluribus idem uideretur pronuntiabat. (4) In curiam libertinorum filios diu non admisit; admissis a prioribus principibus honores denegauit." },
-      { id: 'suet_neron_03', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '23, 5-6', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'les rapports avec ses adversaires et les juges', texte: "(5) Aduersarios, quasi plane condicionis eiusdem, obseruare, captare, infamare secreto, nonnumquam ex occursu maledictis incessere ac, si arte praecellerent, conrumpere etiam solebat. (6) Iudices autem prius quam inciperet reuerentissime adloquebatur, omnia se facienda fecisse, sed euentum in manu esse Fortunae;" },
-      { id: 'suet_neron_04', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '35, 11-12', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: "l'élimination de proches et de collaborateurs", texte: "(11) Senecam praeceptorem ad necem compulit, quamuis saepe commeatum petenti bonisque cedenti persancte iurasset suspectum se frustra periturumque potius quam nociturum ei. (12) Burro praefecto remedium ad fauces pollicitus toxicum misit. Libertos diuites et senes, olim adoptionis mox dominationis suae fautores atque rectores, ueneno partim cibis, partim potionibus indito intercepit." },
-      { id: 'suet_vespasien_01', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 3, 1-3', empereur: 'Vespasien', theme: 'Relations politiques et sociales', categorie: 'mariage et vie familiale', texte: "(1) Inter haec Flauiam Domitillam duxit uxorem, Statilii Capellae equitis R. Sabratensis ex Africa delicatam olim Latinaeque condicionis, sed mox ingenuam et ciuem Rom. reciperatorio iudicio pronuntiatam, patre asserente Flauio Liberale Ferenti genito nec quicquam amplius quam quaestorio scriba. (2) Ex hac liberos tulit Titum et Domitianum et Domitillam. Vxori ac filiae superstes fuit, atque utramque adhuc priuatus amisit. (3) Post uxoris excessum Caenidem, Antoniae libertam et a manu, dilectam quondam sibi reuocauit in contubernium, habuitque etiam imperator paene iustae uxoris loco." },
-      { id: 'suet_vespasien_02', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 1, 1', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'accession au pouvoir et dynastie flavienne', texte: "Rebellione trium principum et caede incertum diu et quasi uagum imperium suscepit firmauitque tandem gens Flauia, obscura illa quidem ac sine ullis maiorum imaginibus, sed tamen rei p. nequaquam paenitenda; constet licet, Domitianum cupiditatis ac saeuitiae merito poenas luisse" },
-      { id: 'suet_vespasien_03', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 5, 9', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'présages et légitimation du pouvoir', texte: "Apud Iudaeam Carmeli dei oraculum consulentem ita confirmauere sortes, ut quidquid cogitaret uolueretque animo, quamlibet magnum, id esse prouenturum pollicerentur; et unus ex nobilibus captiuis Iosephus, cum coiceretur in uincula, constantissime asseuerauit fore ut ab eodem breui solueretur, uerum iam imperatore." },
-      { id: 'suet_vespasien_04', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 9, 1-2', empereur: 'Vespasien', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'constructions et réorganisation des ordres', texte: "(1) Fecit et noua opera templum Pacis foro proximum, Diuique Claudii in Caelio monte coeptum quidem ab Agrippina, sed a Nerone prope funditus destructum; item amphitheatrum urbe media, ut destinasse compererat Augustum. (2) Amplissimos ordines et exhaustos caede uaria et contaminatos ueteri neglegentia, purgauit suppleuitque recenso senatu et equite, summotis indignissimis et honestissimo quoque Italicorum ac prouincialium allecto." },
-      { id: 'tac_neron_01', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XIII, 25', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: "les violences nocturnes et l'arbitraire impérial", texte: "Q. Volusio P. Scipione consulibus otium foris, foeda domi lascivia, qua Nero itinera urbis et lupanaria et deverticula veste servili in dissimulationem sui compositus pererrabat, comitantibus qui raperent venditioni exposita et obviis vulnera inferrent, adversus ignaros adeo, ut ipse quoque exciperet ictus et ore praeferret. deinde ubi Caesarem esse, qui grassaretur, pernotuit augebanturque iniuriae adversus viros feminasque insignes, et quidam permissa semel licentia sub nomine Neronis inulti propriis cum globis eadem exercebant, in modum captivitatis nox agebatur; Iuliusque Montanus senatorii ordinis, sed qui nondum honorem capessisset, congressus forte per tenebras cum principe, quia vim temptantem acriter reppulerat, deinde adgnitum oraverat, quasi exprobrasset mori adactus est." },
-      { id: 'tac_neron_02', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XV, 37', empereur: 'Néron', theme: 'Caractérisation morale', categorie: 'le luxe et la démesure des banquets impériaux', texte: "Ipse quo fidem adquireret nihil usquam perinde laetum sibi, publicis locis struere convivia totaque urbe quasi domo uti. et celeberrimae luxu famaque epulae fuere, quas a Tigellino paratas ut exemplum referam, ne saepius eadem prodigentia narranda sit. igitur in stagno Agrippae fabricatus est ratem, cui superpositum convivium navium aliarum tractu moveretur. naves auro et ebore distinctae; remigesque exoleti per aetates et scientiam libidinum componebantur. volucres et feras diversis e terris ac animalia maris Oceano abusque petiverat. crepidinibus stagni lupanaria adstabant inlustribus feminis completa, et contra scorta visebantur nudis corporibus. iam gestus motusque obsceni; et postquam tenebrae incedebant, quantum iuxta nemoris et circumjecta tecta consonare cantu et luminibus clarescere." },
-      { id: 'tac_neron_03', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XV, 47', empereur: 'Néron', theme: 'Légitimité impériale', categorie: 'les prodiges et les présages de malheur', texte: "Fine anni vulgantur prodigia imminentium malorum nuntia: vis fulgurum non alias crebrior, et sidus cometes, sanguine inlustri semper [Neroni] expiatum; bicipites hominum aliorumve animalium partus abiecti in publicum aut in sacrificiis, quibus gravidas hostias immolare mos est, reperti. et in agro Placentino viam propter natus vitulus, cui caput in crure esset; secutaque haruspicum interpretatio, parari rerum humanarum aliud caput, sed non fore validum neque occultum, quin in utero repressum aut iter iuxta editum sit" },
-      { id: 'tac_neron_04', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XVI, 21', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'la persécution de Thrasea Paetus et de Barea Soranus', texte: "Trucidatis tot insignibus viris ad postremum Nero virtutem ipsam excindere concupivit interfecto Thrasea Barea Sorano, olim utrisque infensus et accedentibus causis in Thraseam, quod senatu egressus est cum de Agrippina referretur, ut memoravi, quodque Iuvenalium ludicro parum spectabilem operam praebuerat; eaque offensio altius penetrabat, quia idem Thrasea Patavi, unde ortus erat, ludis cetastis a Troiano Antenore institutis habitu tragico cecinerat. die quoque quo praetor Antistius ob probra in Neronem composita ad mortem damnabatur, mitiora censuit obtinuitque; et cum deum honores Poppaeae decernuntur sponte absens, funeri non interfuerat. quae oblitterari non sinebat Capito Cossutianus, praeter animum ad flagitia praecipitem iniquus Thraseae quod auctoritate eius concidisset, iuvantis Cilicum legatos dum Capitonem repetundarum interrogant" },
-      { id: 'tac_vespasien_01', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'I, 50', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: "réputation et anticipation de l'accession au pouvoir", texte: "Erant qui Vespasianum et arma Orientis augurarentur, et ut potior utroque Vespasianus, ita bellum aliud atque alias cladis horrebant. Et ambigua de Vespasiano fama, solusque omnium ante se principium in melius mutatus est." },
-      { id: 'tac_vespasien_02', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'II, 5', empereur: 'Vespasien', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'qualités militaires et rapport aux soldats', texte: "Vespasianus acer militiae anteire agmen, locum castris capere, noctu diuque consilio ac, si res posceret, manu hostibus obniti, cibo fortuito, veste habituque vix a gregario milite discrepans; Prorsus, si avaritia abesset, antiquis ducibus par." },
-      { id: 'tac_vespasien_03', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'II, 78', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'présages et légitimation du pouvoir', texte: "Nec erat intactus tali superstitione, ut qui mox rerum dominum Seleucum quendam mathematicum rectorem et praescium palam habuerit. Recursabant animo vetera omina : cupressus arbor in agris eius conspicua altitudine resurgens procera et latior virebat. Grande id prosperumque consensu haruspicum et summa claritudo iuveni admodum Vespasiano promissa, sed primo triumphalia et consultatus et Iudaicae victoria decus implesse fidem ominis videbatur : ut haec adeptus est, portendi sibi imperium credebat." },
-      { id: 'tac_vespasien_04', auteur: 'Tacite', oeuvre: 'Annales', reference: 'III, 55', empereur: 'Vespasien', theme: 'Caractérisation morale; exercice du pouvoir', categorie: 'frugalité et réforme des mœurs', texte: "simul novi homines e municipiis et coloniis atque etiam provinciis in senatum crebro adsumpti domesticam parsimoniam intulerunt, et quamquam fortuna vel industria plerique pecuniosam ad senectam pervenirent, mansit tamen prior animus. sed praecipuus adstricti moris auctor Vespasianus fuit, antiquo ipse cultu victuque. obsequium inde in principem et aemulandi amor validior quam poena ex legibus et metus. nisi forte rebus cunctis inest quidam velut orbis, ut quem ad modum temporum vices ita morum vertantur; nec omnia apud priores meliora, sed nostra quoque aetas multa laudis et artium imitanda posteris tulit" }
+      { id: 'suet_neron_01', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: 'I, 1, 3 ; I, 1, 6', empereur: 'Néron', theme: 'Caractérisation morale', categorie: 'la famille de Néron et ses ancêtres',
+        texte: "Functi autem consulatus septem, triumpho censuraque duplici et inter patricios adlecti perseuerauerunt omnes in eodem cognomine. Pluris e familia cognosci referre arbitror, quo facilius appareat ita degenerasse a suorum uirtutibus Nero, ut tamen uitia cuiusque quasi tradita et ingentia rettulerit.",
+        traduction: "Ayant exercé sept consulats, obtenu deux triomphes et deux censures et été admis parmi les patriciens, tous permirent le même nom. Je pense qu'il convient de faire connaître plus amplement la famille, afin qu'apparaisse plus clairement comment Néron s'est dégénéré par rapport aux vertus des siens, au point pourtant d'avoir rapporté les vices de chacun, comme des héritages considérables." },
+      { id: 'suet_neron_02', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '15, 3-4', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'les pratiques de délibération et le Sénat',
+        texte: "(3) Quotiens autem ad consultandum secederet, neque in commune quicquam neque propalam deliberabat, sed et conscriptas ab uno quoque sententias tacitus ac secreto legens, quod ipsi libuisset perinde atque pluribus idem uideretur pronuntiabat. (4) In curiam libertinorum filios diu non admisit; admissis a prioribus principibus honores denegauit.",
+        traduction: "(3) Chaque fois qu'il se retirait pour délibérer, il ne délibérait ni en commun ni publiquement, mais lisait silencieusement et en secret les sentences écrites de chacun, déclarant ce qui lui plaisait, de la même façon que si plusieurs en étaient d'accord. (4) Il n'admettait pas depuis longtemps au Sénat les fils d'affranchis ; admis par les princes précédents, il leur refusait les honneurs." },
+      { id: 'suet_neron_03', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '23, 5-6', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'les rapports avec ses adversaires et les juges',
+        texte: "(5) Aduersarios, quasi plane condicionis eiusdem, obseruare, captare, infamare secreto, nonnumquam ex occursu maledictis incessere ac, si arte praecellerent, conrumpere etiam solebat. (6) Iudices autem prius quam inciperet reuerentissime adloquebatur, omnia se facienda fecisse, sed euentum in manu esse Fortunae;",
+        traduction: "(5) Ses adversaires, qu'il tenait pour étant de sa même condition, il les guettait, les attirait, les diffamait en secret, parfois les assaillait d'injures en les rencontrant et, s'ils le dépassaient par l'habileté, il avait coutume aussi de les corrompre. (6) Quant aux juges, avant de commencer, il les adressait avec le plus grand respect, disant avoir fait tout ce qu'il fallait, mais que l'issue était entre les mains de la Fortune." },
+      { id: 'suet_neron_04', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '35, 11-12', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: "l'élimination de proches et de collaborateurs",
+        texte: "(11) Senecam praeceptorem ad necem compulit, quamuis saepe commeatum petenti bonisque cedenti persancte iurasset suspectum se frustra periturumque potius quam nociturum ei. (12) Burro praefecto remedium ad fauces pollicitus toxicum misit. Libertos diuites et senes, olim adoptionis mox dominationis suae fautores atque rectores, ueneno partim cibis, partim potionibus indito intercepit.",
+        traduction: "(11) Il contraignit Sénèque, son précepteur, à la mort, bien qu'il eût souvent juré très solennellement, lorsque celui-ci demandait son congédiement et se retirait des affaires, qu'il se croirait suspecté et périssant plutôt en vain que de lui être nuisible. (12) Il envoya un poison au préfet Burron après lui avoir promis un remède pour la gorge. Les affranchis riches et les vieillards, autrefois artisans de son adoption puis de sa domination et ses directeurs, il les intercepta avec du venin, partie dans les nourritures, partie dans les breuvages." },
+      { id: 'suet_vespasien_01', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 3, 1-3', empereur: 'Vespasien', theme: 'Relations politiques et sociales', categorie: 'mariage et vie familiale',
+        texte: "(1) Inter haec Flauiam Domitillam duxit uxorem, Statilii Capellae equites R. Sabratensis ex Africa delicatam olim Latinaeque condicionis, sed mox ingenuam et ciuem Rom. reciperatorio iudicio pronuntiatam, patre asserente Flauio Liberale Ferenti genito nec quicquam amplius quam quaestorio scriba. (2) Ex hac liberos tulit Titum et Domitianum et Domitillam. Vxori ac filiae superstes fuit, atque utramque adhuc priuatus amisit. (3) Post uxoris excessum Caenidem, Antoniae libertam et a manu, dilectam quondam sibi reuocauit in contubernium, habuitque etiam imperator paene iustae uxoris loco.",
+        traduction: "(1) Entre ces événements, il épousa Flavie Domitille, fille de Stilius Capella, chevalier romain de Sabrata en Afrique, autrefois de condition délicate et de langue latine, mais bientôt affranchie et citoyenne romaine, déclarée telle au jugement de récupération, son père déclarant que Flavius Liberalis Ferens n'engendra pas beaucoup plus qu'un scribe quaestorien. (2) De cette union naquirent Titus, Domitien et Domitille. Il survécut à son épouse et à sa fille et perdit toutes deux encore à l'état de privé. (3) Après la mort de son épouse, il rappela Caënide, affranchie d'Antonius et de sa main, autrefois aimée de lui, au contubernium, et la tint, déjà empereur, presque à la place d'une épouse légitime." },
+      { id: 'suet_vespasien_02', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 1, 1', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'accession au pouvoir et dynastie flavienne',
+        texte: "Rebellione trium principum et caede incertum diu et quasi uagum imperium suscepit firmauitque tandem gens Flauia, obscura illa quidem ac sine ullis maiorum imaginibus, sed tamen rei p. nequaquam paenitenda; constet licet, Domitianum cupiditatis ac saeuitiae merito poenas luisse",
+        traduction: "Au milieu de la rébellion de trois princes et d'un meurtre, il reçut un empire longtemps incertain et presque errant, puis ce fut enfin la gens flavienne qui l'affermit — lignée pourtant obscure et sans statues de ses ancêtres, mais dont la chose publique n'avait nullement à se repentir ; soit dit en passant, Domitien a mérité de payer pour sa cupidité et sa cruauté." },
+      { id: 'suet_vespasien_03', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 5, 9', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'présages et légitimation du pouvoir',
+        texte: "Apud Iudaeam Carmeli dei oraculum consulentem ita confirmauere sortes, ut quidquid cogitaret uolueretque animo, quamlibet magnum, id esse prouenturum pollicerentur; et unus ex nobilibus captiuis Iosephus, cum coiceretur in uincula, constantissime asseuerauit fore ut ab eodem breui solueretur, uerum iam imperatore.",
+        traduction: "Chez les Juifs, en consultant l'oracle du dieu du mont Carmel, les sorts confirmèrent que tout ce qu'il concevait et désirait dans son esprit, aussi grand soit-il, se produirait ; et Josèphe, l'un des notables captifs, lorsqu'on le jeta dans les liens, affirma avec constance qu'il serait délivré par le même sous peu, mais déjà empereur." },
+      { id: 'suet_vespasien_04', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 9, 1-2', empereur: 'Vespasien', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'constructions et réorganisation des ordres',
+        texte: "(1) Fecit et noua opera templum Pacis foro proximum, Diuique Claudii in Caelio monte coeptum quidem ab Agrippina, sed a Nerone prope funditus destructum; item amphitheatrum urbe media, ut destinasse compererat Augustum. (2) Amplissimos ordines et exhaustos caede uaria et contaminatos ueteri neglegentia, purgauit suppleuitque recenso senatu et equite, summotis indignissimis et honestissimo quoque Italicorum ac prouincialium allecto.",
+        traduction: "(1) Il fit aussi de nouveaux ouvrages : le temple de la Paix, proche du forum, et celui du divin Claude sur le mont Célius, entrepris certes par Agrippine mais presque entièrement détruit par Néron ; de même l'amphithéâtre au milieu de la ville, ainsi qu'il avait appris qu'Auguste l'avait destiné. (2) Les ordres les plus illustres, épuisés par de divers massacres et corrompus par l'ancienne négligence, il les purgua et les pourvut d'un sénat et d'une chevalerie renouvelés, écartant les indignes et faisant aussi venir les plus honorables des Italiens et des provinces." },
+      { id: 'tac_neron_01', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XIII, 25', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: "les violences nocturnes et l'arbitraire impérial",
+        texte: "Q. Volusio P. Scipione consulibus otium foris, foeda domi lascivia, qua Nero itinera urbis et lupanaria et deverticula veste servili in dissimulationem sui compositus pererrabat, comitantibus qui raperent venditioni exposita et obviis vulnera inferrent, adversus ignaros adeo, ut ipse quoque exciperet ictus et ore praeferret. deinde ubi Caesarem esse, qui grassaretur, pernotuit augebanturque iniuriae adversus viros feminasque insignes, et quidam permissa semel licentia sub nomine Neronis inulti propriis cum globis eadem exercebant, in modum captivitatis nox agebatur; Iuliusque Montanus senatorii ordinis, sed qui nondum honorem capessisset, congressus forte per tenebras cum principe, quia vim temptantem acriter reppulerat, deinde adgnitum oraverat, quasi exprobrasset mori adactus est.",
+        traduction: "Sous le consulat de Q. Volusius et de P. Scipion, oisiveté au-dehors, mais à l'intérieur une licence infâme : Néron, déguisé en servile, parcourt les rues de la ville, les lupanars et les retraites, accompagné de ceux qui enlevaient les femmes exposées à la vente et blessaient les passants, contre des ignorants, au point que lui-même recevait les coups et les présentait de sa bouche. Puis, quand il fut connu qu'il était le César qui sévissait, les outrages s'accrurent contre les hommes et les femmes illustres, et certains, la licence une fois permise, sous le nom de Néron, exerçaient les mêmes crimes avec leurs bandes, la nuit se passant en captivité. Julius Montanus, de l'ordre sénatorial mais qui n'avait pas encore obtenu l'honneur, ayant rencontré par hasard le prince dans les ténèbres, parce qu'il avait vaillamment repoussé la violence qu'il tentait, puis, après l'avoir reconnu et l'avoir supplié, comme s'il s'en était plaint, fut contraint de mourir." },
+      { id: 'tac_neron_02', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XV, 37', empereur: 'Néron', theme: 'Caractérisation morale', categorie: 'le luxe et la démesure des banquets impériaux',
+        texte: "Ipse quo fidem adquireret nihil usquam perinde laetum sibi, publicis locis struere convivia totaque urbe quasi domo uti. et celeberrimae luxu famaque epulae fuere, quas a Tigellino paratas ut exemplum referam, ne saepius eadem prodigentia narranda sit. igitur in stagno Agrippae fabricatus est ratem, cui superpositum convivium navium aliarum tractu moveretur. naves auro et ebore distinctae; remigesque exoleti per aetates et scientiam libidinum componebantur. volucres et feras diversis e terris ac animalia maris Oceano abusque petiverat. crepidinibus stagni lupanaria adstabant inlustribus feminis completa, et contra scorta visebantur nudis corporibus. iam gestus motusque obsceni; et postquam tenebrae incedebant, quantum iuxta nemoris et circumjecta tecta consonare cantu et luminibus clarescere.",
+        traduction: "Lui-même, pour acquérir de la faveur, ne trouvait rien de plus agréable que d'installer des convives dans les lieux publics et d'user de toute la ville comme d'une maison. Les festins, fameux par leur luxe et leur renommée, furent ceux préparés par Tigellin, dont je rapporte l'exemple afin de ne pas avoir à raconter si souvent la même prodigalité. Il fit donc construire dans le bassin d'Agrippine un radeau portant un convive, tandis que d'autres navires étaient tractés ; les navires étaient parés d'or et d'ivoire, et les rameurs, élus pour leur âge et leur expérience des libidins, étaient disposés. Il avait fait venir des oiseaux et des bêtes de diverses contrées ainsi que des animaux de mer de l'Océan et des abysses ; des lupanars bordaient le bassin, remplis de femmes illustres, et, en face, on voyait des courtisanes aux corps nus ; déjà les gestes et les attitudes étaient obscènes ; et lorsque les ténèbres avançaient, tout résonnait, près du bois et des constructions environnantes, du chant et des lumières." },
+      { id: 'tac_neron_03', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XV, 47', empereur: 'Néron', theme: 'Légitimité impériale', categorie: 'les prodiges et les présages de malheur',
+        texte: "Fine anni vulgantur prodigia imminentium malorum nuntia: vis fulgurum non alias crebrior, et sidus cometes, sanguine inlustri semper [Neroni] expiatum; bicipites hominum aliorumve animalium partus abiecti in publicum aut in sacrificiis, quibus gravidas hostias immolare mos est, reperti. et in agro Placentino viam propter natus vitulus, cui caput in crure esset; secutaque haruspicum interpretatio, parari rerum humanarum aliud caput, sed non fore validum neque occultum, quin in utero repressum aut iter iuxta editum sit",
+        traduction: "À la fin de l'année, on propagea des prodiges, annonciateurs de maux imminents : la violence des foudres n'avait jamais été plus fréquente, et l'étoile chevelue, toujours expiée du sang de Néron ; des portées monstrueuses d'hommes ou d'autres animaux furent rejetées en public ou retrouvées dans les sacrifices où l'on a coutume d'immoler des brebis gravides ; et dans la campagne de Plaisance, on boucha une route à cause d'un veau né avec la tête au jarret. L'interprétation des haruspices fut alors la suivante : une autre tête était préparée pour les affaires humaines, mais elle ne serait ni valide ni occulte, sans qu'elle eût été réprimée dans l'utérus ou émise par un autre passage." },
+      { id: 'tac_neron_04', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XVI, 21', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'la persécution de Thrasea Paetus et de Barea Soranus',
+        texte: "Trucidatis tot insignibus viris ad postremum Nero virtutem ipsam excindere concupivit interfecto Thrasea Barea Sorano, olim utrisque infensus et accedentibus causis in Thraseam, quod senatu egressus est cum de Agrippina referretur, ut memoravi, quodque Iuvenalium ludicro parum spectabilem operam praebuerat; eaque offensio altius penetrabat, quia idem Thrasea Patavi, unde ortus erat, ludis cetastis a Troiano Antenore institutis habitu tragico cecinerat. die quoque quo praetor Antistius ob probra in Neronem composita ad mortem damnabatur, mitiora censuit obtinuitque; et cum deum honores Poppaeae decernuntur sponte absens, funeri non interfuerat. quae oblitterari non sinebat Capito Cossutianus, praeter animum ad flagitia praecipitem iniquus Thraseae quod auctoritate eius concidisset, iuvantis Cilicum legatos dum Capitonem repetundarum interrogant",
+        traduction: "Après avoir massacré tant d'hommes illustres, Néron, pour finir, désirut extirper la vertu même, avec la mort de Thrasea et de Barea Soranus, autrefois hostiles l'un à l'autre et, pour Thrasea, avec des motifs additionnés : il était sorti du sénat lorsque fut question d'Agrippine, comme je l'ai rapporté, et qu'il avait montré trop peu de zèle dans les jeux juvéniles ; et cette offense pénétrait plus profondément, parce que ce Thrasea de Patavium, d'où il était originaire, avait chanté aux jeux séculaires institués par le Troien Anténor, en habit tragique. Le jour où le préteur Antistius, pour des outrages composés contre Néron, était condamné à mort, il jugea plus clément et l'emporta ; et quand des honneurs divins furent décernés à Poppea en son absence volontaire, il n'avait pas assisté aux funérailles. Ce que Capito Cossutinus ne permettait pas d'effacer, outre son esprit porté aux turpitudes et hostile à Thrasea parce qu'il était tombé par son autorité, aidant les légats des Cilices tandis qu'on interrogeait Capito de repetunders." },
+      { id: 'tac_vespasien_01', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'I, 50', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: "réputation et anticipation de l'accession au pouvoir",
+        texte: "Erant qui Vespasianum et arma Orientis augurarentur, et ut potior utroque Vespasianus, ita bellum aliud atque alias cladis horrebant. Et ambigua de Vespasiano fama, solusque omnium ante se principium in melius mutatus est.",
+        traduction: "Il y en avait qui prenaient Vespasien et les armes de l'Orient pour des présages et, Vespasien étant de beaucoup le plus puissant des deux, redoutaient une autre guerre et d'autres défaites. Et la réputation de Vespasien était ambiguë, et lui seul de tous se changea lui-même en mieux avant son principat." },
+      { id: 'tac_vespasien_02', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'II, 5', empereur: 'Vespasien', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'qualités militaires et rapport aux soldats',
+        texte: "Vespasianus acer militiae anteire agmen, locum castris capere, noctu diuque consilio ac, si res posceret, manu hostibus obniti, cibo fortuito, veste habituque vix a gregario milite discrepans; Prorsus, si avaritia abesset, antiquis ducibus par.",
+        traduction: "Vespasien était ardent à la militaire : il prenait la tête de l'armée, prenait le lieu du camp, de jour comme de nuit savait conseiller et, si la chose l'exigeait, combattren de la main contre l'ennemi ; nourri frugalement, vêtu d'un habit à peine différent de celui du soldat de rang inférieur ; prudemment, si l'avarice était absente, égal aux anciens chefs." },
+      { id: 'tac_vespasien_03', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'II, 78', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'présages et légitimation du pouvoir',
+        texte: "Nec erat intactus tali superstitione, ut qui mox rerum dominum Seleucum quendam mathematicum rectorem et praescium palam habuerit. Recursabant animo vetera omina : cupressus arbor in agris eius conspicua altitudine resurgens procera et latior virebat. Grande id prosperumque consensu haruspicum et summa claritudo iuveni admodum Vespasiano promissa, sed primo triumphalia et consultatus et Iudaicae victoria decus implesse fidem ominis videbatur : ut haec adeptus est, portendi sibi imperium credebat.",
+        traduction: "Il n'était pas intact de cette superstition, lui qui eut bientôt pour maître des choses un certain Séleucus, mathématicien, comme recteur et devin ouvertement. Il revint dans son esprit les présages anciens : le cyprès, arbre remarquable par sa hauteur dans ses champs, regagna en vigueur, élevé et plus large en feuillage. Cela fut jugé très favorable et de bon augure par le consentement des haruspices et la plus grande clarté promises au jeune Vespasien ; mais d'abord les triomphes, puis la consultation et la victoire judéenne parurent remplir la foi du présage : lorsqu'il les obtint, il crut que l'empire lui était prédit." },
+      { id: 'tac_vespasien_04', auteur: 'Tacite', oeuvre: 'Annales', reference: 'III, 55', empereur: 'Vespasien', theme: 'Caractérisation morale; exercice du pouvoir', categorie: 'frugalité et réforme des mœurs',
+        texte: "simul novi homines e municipiis et coloniis atque etiam provinciis in senatum crebro adsumpti domesticam parsimoniam intulerunt, et quamquam fortuna vel industria plerique pecuniosam ad senectam pervenirent, mansit tamen prior animus. sed praecipuus adstricti moris auctor Vespasianus fuit, antiquo ipse cultu victuque. obsequium inde in principem et aemulandi amor validior quam poena ex legibus et metus. nisi forte rebus cunctis inest quidam velut orbis, ut quem ad modum temporum vices ita morum vertantur; nec omnia apud priores meliora, sed nostra quoque aetas multa laudis et artium imitanda posteris tulit",
+        traduction: "Simultanément, de nouveaux hommes furent souvent admis au sénat des municipalités et des colonies et même des provinces, qui introduisirent l'épargne domestique et, bien que la plupart fussent parvenus à la vieilleesse riche par la fortune ou l'industrie, l'ancien esprit demeura. Mais Vespasien fut l'auteur principal de la rigueur des mœurs, lui-même avec un train de vie et une nourriture antiques. De là l'obéissance envers le prince et l'amour d'émulation furent plus forts que la peine par les lois et la crainte ; sauf peut-être que dans toutes les choses il y a une sorte d'orbe, de sorte que, comme les temps changent, ainsi les mœurs changent ; et toutes les choses n'étaient pas meilleures chez les anciens, mais notre époque aussi a produit beaucoup de choses dignes d'éloge et d'arts à imiter pour la postérité." }
     ];
 
     // ===== CALCUL DES RÉFÉRENCES INTERTEXTUELLES =====
@@ -241,6 +377,8 @@
     // ===== RENDU =====
     const grid = document.getElementById('grid');
     const tooltip = document.getElementById('tooltip');
+    const overlay = document.getElementById('overlay');
+    const modal = document.getElementById('modal');
 
     function badgeAuteur(a) {
       return `<span class="badge auteur-${a === 'Suétone' ? 'suetone' : 'tacite'}">${a}</span>`;
@@ -259,12 +397,22 @@
           </div>
           <h3>${e.categorie}</h3>
           <div class="theme">${e.theme}</div>
-          <div class="texte">${e.texte}</div>
+          <div class="texte-bloc">
+            <div>
+              <span class="langue-label">Latin</span>
+              <div class="texte">${e.texte}</div>
+            </div>
+            <div>
+              <span class="langue-label">Français — trad. Mistral</span>
+              <div class="texte traduction">${e.traduction}</div>
+            </div>
+          </div>
         </div>
       `).join('');
     }
 
-    function showTooltip(card, e) {
+    // ===== INFOBULLE INTERTEXTUELLE : UNIQUEMENT AU SURVOL DE LA RÉFÉRENCE =====
+    function showTooltip(e) {
       const links = intertextualLinks(e);
       const linksHtml = links.length
         ? links.map(l => `
@@ -276,7 +424,7 @@
         : '<div class="aucun-lien">Aucune référence intertextuelle directe (même empereur + thème commun chez l\'autre auteur).</div>';
 
       tooltip.innerHTML = `
-        <h4>Références intertextuelles — ${e.categorie}</h4>
+        <h4>Références intertextuelles — ${e.oeuvre}, ${e.reference}</h4>
         ${linksHtml}
       `;
       tooltip.classList.add('visible');
@@ -298,23 +446,70 @@
     }
 
     grid.addEventListener('mouseover', ev => {
-      const card = ev.target.closest('.card');
-      if (!card) return;
+      const ref = ev.target.closest('.ref');
+      if (!ref) return;
+      const card = ref.closest('.card');
       const e = CORPUS.find(c => c.id === card.dataset.id);
-      if (e) showTooltip(card, e);
+      if (e) showTooltip(e);
     });
-    grid.addEventListener('mousemove', ev => moveTooltip(ev.clientX, ev.clientY));
+    grid.addEventListener('mousemove', ev => {
+      if (ev.target.closest('.ref')) moveTooltip(ev.clientX, ev.clientY);
+    });
     grid.addEventListener('mouseout', ev => {
-      if (!ev.relatedTarget || !ev.relatedTarget.closest('.card')) hideTooltip();
+      if (ev.target.closest('.ref') && (!ev.relatedTarget || !ev.relatedTarget.closest('.ref'))) hideTooltip();
+    });
+
+    // ===== FENÊTRE D'ANALYSE AU CLIC SUR LE TEXTE =====
+    function openModal(e) {
+      const saved = localStorage.getItem('analyse_' + e.id) || '';
+      modal.innerHTML = `
+        <button class="fermer" id="fermer-modal" title="Fermer">&times;</button>
+        <h2>${e.categorie}</h2>
+        <div class="ref-complete">${e.auteur} — ${e.oeuvre}, ${e.reference} (${e.empereur})</div>
+        <div class="colonnes">
+          <div>
+            <h4>Texte latin</h4>
+            <div class="latin">${e.texte}</div>
+          </div>
+          <div>
+            <h4>Traduction française</h4>
+            <div class="trad">${e.traduction}</div>
+            <div class="mention-mistral">Traduction proposée avec l'assistance de Mistral — à relire et valider.</div>
+          </div>
+        </div>
+        <div class="analyse">
+          <label for="analyse-texte">Espace d'analyse (à compléter)</label>
+          <textarea id="analyse-texte" placeholder="Analyse de l'extrait…">${saved}</textarea>
+          <div class="sauvegarde" id="sauvegarde"></div>
+        </div>
+      `;
+      overlay.classList.add('visible');
+      const textarea = document.getElementById('analyse-texte');
+      const sauvegarde = document.getElementById('sauvegarde');
+      textarea.addEventListener('input', () => {
+        localStorage.setItem('analyse_' + e.id, textarea.value);
+        sauvegarde.textContent = 'Analyse enregistrée localement.';
+      });
+      document.getElementById('fermer-modal').addEventListener('click', closeModal);
+    }
+
+    function closeModal() {
+      overlay.classList.remove('visible');
+    }
+
+    overlay.addEventListener('click', ev => {
+      if (ev.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') { closeModal(); hideTooltip(); }
     });
 
     grid.addEventListener('click', ev => {
-      const card = ev.target.closest('.card');
-      if (!card) return;
-      const texte = card.querySelector('.texte');
-      const expanded = texte.style.maxHeight && texte.style.maxHeight !== '80px';
-      texte.style.maxHeight = expanded ? '80px' : 'none';
-      texte.style.overflow = expanded ? 'hidden' : 'visible';
+      const bloc = ev.target.closest('.texte-bloc');
+      if (!bloc) return;
+      const card = bloc.closest('.card');
+      const e = CORPUS.find(c => c.id === card.dataset.id);
+      if (e) openModal(e);
     });
 
     // ===== FILTRES =====

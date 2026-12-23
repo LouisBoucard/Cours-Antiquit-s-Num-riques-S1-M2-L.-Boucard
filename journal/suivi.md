@@ -142,3 +142,26 @@ Les données sont embarquées en JSON dans le fichier HTML, ce qui rend la page 
 - Corriger la coquille dans le nom `coprus_Suétone.xml` et harmoniser les noms de fichiers avec le README.
 - Renseigner les colonnes vides du CSV (traduction, commentaire, certitude).
 - Éventuellement charger les données depuis les fichiers XML/CSV plutôt que de les embarquer, pour garantir la synchronisation.
+
+## 23 décembre 2026 — Modifications du visualiseur HTML : traductions, fenêtre d'analyse, intertextualité ciblée
+
+À la demande de l'utilisateur, le fichier `visualiseur.html` a été modifié selon trois points :
+
+1. **Traduction française en regard du texte latin.** Chacune des seize cartes présente désormais le texte latin et, à côté, une traduction française. Ces traductions sont des **propositions réalisées avec l'assistance de Mistral**, explicitement signalées par la mention « trad. Mistral » sur les cartes et dans la fenêtre d'analyse. Elles doivent être relues et validées philologiquement avant tout usage académique ; elles ne se substituent pas aux traductions des éditions de Belles Lettres utilisées pour le corpus.
+2. **Fenêtre d'analyse au clic.** Un clic sur le bloc texte latin / traduction ouvre une fenêtre présentant le texte latin, la traduction française et un **espace d'analyse à compléter**. Les analyses saisies sont enregistrées localement dans le navigateur de l'utilisateur (localStorage), afin de pouvoir être retravaillées ultérieurement.
+3. **Intertextualité ciblée.** L'infobulle des références intertextuelles n'apparaît plus au survol de la carte entière, mais uniquement au survol de la **référence complète** de l'extrait (par exemple « Vie de Néron, 15, 3-4 »).
+
+### Documentation
+
+- Le `README.md` a été mis à jour : section `visualiseur.html` enrichie (traductions Mistral, fenêtre d'analyse, intertextualité au survol de la référence) et arborescence actualisée.
+- Les instructions utilisées pour les nouvelles opérations ont été versées dans le dossier `prompts/` :
+  - `prompt_traduction.md` : consignes de traduction française (fidélité au latin, mention « trad. Mistral », relecture philologique requise) ;
+  - `prompt_analyse.md` : consignes d'aide à l'analyse des passages selon les quatre axes thématiques, avec distinction entre texte antique et interprétation.
+
+Les deux prompts antérieurs (`prompt_balisage.md`, `prompt_classification.md`) figuraient déjà dans le dossier et sont conservés.
+
+### Perspectives
+
+- Relire et valider philologiquement les seize propositions de traduction assistées par Mistral.
+- Reporter les traductions validées dans la colonne `traduction` du fichier `corpus_comparatif.csv` (actuellement vide), afin de synchroniser le CSV et le visualiseur.
+- Compléter les espaces d'analyse au fil de la lecture.
