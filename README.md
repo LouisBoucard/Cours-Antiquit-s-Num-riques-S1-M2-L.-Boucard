@@ -100,6 +100,7 @@ Plusieurs vérifications ont été effectuées afin de garantir la cohérence du
 - vérification de la cohérence des métadonnées bibliographiques inscrites dans les en-têtes TEI ;
 - contrôle de la correspondance entre les identifiants des extraits et leur organisation dans les fichiers ;
 - relecture des propositions d'encodage produites avec l'assistance de Mistral et correction humaine des éléments retenus ;
+- L'ensemble des vérifications philologiques et bibliographiques a été effectué pour les deux corpus. Les références, les délimitations des extraits et les textes latins ont été contrôlés à partir des éditions utilisées. La cohérence des métadonnées, des identifiants et des données entre les fichiers XML-TEI et le fichier CSV a également été vérifiée.
 - vérification de la cohérence entre les fichiers XML, le fichier CSV et la documentation du dépôt.
 
 Les textes latins sont conservés dans leur forme telle qu'elle figure dans les éditions utilisées. Aucune normalisation systématique de l'orthographe n'a été entreprise.
@@ -189,6 +190,7 @@ Sans objet : le fichier XML ne repose pas sur un système de valeurs manquantes 
 
 Le fichier contient les extraits de Suétone tirés des tomes II et III des *Vies des douze Césars*, dans les éditions établies et traduites par Henri Ailloud.
 
+Les références bibliographiques, les textes latins et la délimitation des passages ont été vérifiés dans les éditions utilisées. Les extraits sont conservés conformément aux choix de transcription et d'encodage retenus pour le projet.
 Les identifiants des extraits suivent la forme `suet_neron_01` à `suet_neron_04` et `suet_vespasien_01` à `suet_vespasien_04`.
 
 # INFORMATIONS SPECIFIQUES AUX DONNEES POUR : corpus_tacite.xml
