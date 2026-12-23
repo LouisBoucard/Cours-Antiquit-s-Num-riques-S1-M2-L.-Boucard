@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corpus comparatif — Néron &amp; Vespasien chez Suétone et Tacite</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f5f0e8;
+      color: #2c2c2c;
+      line-height: 1.6;
+    }
+    header {
+      background: #3d2b1f;
+      color: #f5f0e8;
+      padding: 2rem;
+      text-align: center;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1rem; opacity: 0.85; font-style: italic; }
+    .controls {
+      background: #ede4d3;
+      padding: 1rem 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      border-bottom: 2px solid #3d2b1f;
+    }
+    .controls label { font-weight: bold; font-size: 0.9rem; }
+    .controls select, .controls button {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #3d2b1f;
+      border-radius: 4px;
+      background: #fff;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .controls button:hover { background: #3d2b1f; color: #f5f0e8; }
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .legend {
+      background: #ede4d3;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+    .legend strong { color: #3d2b1f; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d4c9b8;
+      border-radius: 8px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      box-shadow: 0 4px 16px rgba(61, 43, 31, 0.25);
+      transform: translateY(-2px);
+    }
+    .card.neron { border-left: 4px solid #8b2e2e; }
+    .card.vespasien { border-left: 4px solid #2e5d8b; }
+    .card .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    .badge.auteur-suetone { background: #e8dcc8; color: #5a4a28; }
+    .badge.auteur-tacite { background: #d8e4f0; color: #2e4a6b; }
+    .badge.emp-neron { background: #f0d8d8; color: #8b2e2e; }
+    .badge.emp-vespasien { background: #d8e8f0; color: #2e5d8b; }
+    .card .ref {
+      font-size: 0.8rem;
+      color: #777;
+      font-style: italic;
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #3d2b1f;
+    }
+    .card .theme {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+    .card .texte {
+      font-size: 0.85rem;
+      color: #444;
+      max-height: 80px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card .texte::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 30px;
+      background: linear-gradient(transparent, #fff);
+    }
+    .tooltip {
+      position: fixed;
+      background: #3d2b1f;
+      color: #f5f0e8;
+      padding: 1rem;
+      border-radius: 8px;
+      max-width: 400px;
+      font-size: 0.85rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .tooltip.visible { opacity: 1; }
+    .tooltip h4 {
+      margin-bottom: 0.5rem;
+      color: #e8dcc8;
+      border-bottom: 1px solid #5a4a38;
+      padding-bottom: 0.3rem;
+    }
+    .tooltip .lien-item {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #5a4a38;
+    }
+    .tooltip .lien-item:last-child { border-bottom: none; }
+    .tooltip .lien-item .lien-ref { font-weight: bold; color: #fff; }
+    .tooltip .lien-item .lien-theme { font-size: 0.75rem; opacity: 0.8; font-style: italic; }
+    .tooltip .aucun-lien { opacity: 0.6; font-style: italic; }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #777;
+      font-size: 0.85rem;
+      border-top: 1px solid #d4c9b8;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Figures du mauvais et du bon prince ?</h1>
+    <p>Néron et Vespasien dans les œuvres de Suétone et Tacite — Corpus numérique comparatif</p>
+  </header>
+
+  <div class="controls">
+    <label for="filter-auteur">Auteur :</label>
+    <select id="filter-auteur">
+      <option value="">Tous</option>
+      <option value="Suétone">Suétone</option>
+      <option value="Tacite">Tacite</option>
+    </select>
+    <label for="filter-empereur">Empereur :</label>
+    <select id="filter-empereur">
+      <option value="">Tous</option>
+      <option value="Néron">Néron</option>
+      <option value="Vespasien">Vespasien</option>
+    </select>
+    <label for="filter-theme">Thème :</label>
+    <select id="filter-theme">
+      <option value="">Tous</option>
+    </select>
+    <button id="reset-filters">Réinitialiser</button>
+  </div>
+
+  <main>
+    <div class="legend">
+      <strong>Mode d'emploi :</strong> Survolez une carte pour afficher les références intertextuelles
+      (extraits liés par le même empereur et des thèmes communs, chez l'autre auteur). Cliquez pour déplier le texte complet.
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <footer>
+    Corpus constitué dans le cadre du cours « Antiquités numériques » (M2, L. Boucard) — Dépôt GitHub : LouisBoucard/Cours-Antiquit-s-Num-riques-S1-M2-L.-Boucard
+  </footer>
+
+  <script>
+    // ===== DONNÉES DU CORPUS (issues de data/corpus_comparatif.csv et des XML-TEI) =====
+    const CORPUS = [
+      { id: 'suet_neron_01', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: 'I, 1, 3 ; I, 1, 6', empereur: 'Néron', theme: 'Caractérisation morale', categorie: 'la famille de Néron et ses ancêtres', texte: "Functi autem consulatus septem, triumpho censuraque duplici et inter patricios adlecti perseuerauerunt omnes in eodem cognomine. Pluris e familia cognosci referre arbitror, quo facilius appareat ita degenerasse a suorum uirtutibus Nero, ut tamen uitia cuiusque quasi tradita et ingentia rettulerit." },
+      { id: 'suet_neron_02', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '15, 3-4', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'les pratiques de délibération et le Sénat', texte: "(3) Quotiens autem ad consultandum secederet, neque in commune quicquam neque propalam deliberabat, sed et conscriptas ab uno quoque sententias tacitus ac secreto legens, quod ipsi libuisset perinde atque pluribus idem uideretur pronuntiabat. (4) In curiam libertinorum filios diu non admisit; admissis a prioribus principibus honores denegauit." },
+      { id: 'suet_neron_03', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '23, 5-6', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'les rapports avec ses adversaires et les juges', texte: "(5) Aduersarios, quasi plane condicionis eiusdem, obseruare, captare, infamare secreto, nonnumquam ex occursu maledictis incessere ac, si arte praecellerent, conrumpere etiam solebat. (6) Iudices autem prius quam inciperet reuerentissime adloquebatur, omnia se facienda fecisse, sed euentum in manu esse Fortunae;" },
+      { id: 'suet_neron_04', auteur: 'Suétone', oeuvre: 'Vie de Néron', reference: '35, 11-12', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: "l'élimination de proches et de collaborateurs", texte: "(11) Senecam praeceptorem ad necem compulit, quamuis saepe commeatum petenti bonisque cedenti persancte iurasset suspectum se frustra periturumque potius quam nociturum ei. (12) Burro praefecto remedium ad fauces pollicitus toxicum misit. Libertos diuites et senes, olim adoptionis mox dominationis suae fautores atque rectores, ueneno partim cibis, partim potionibus indito intercepit." },
+      { id: 'suet_vespasien_01', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 3, 1-3', empereur: 'Vespasien', theme: 'Relations politiques et sociales', categorie: 'mariage et vie familiale', texte: "(1) Inter haec Flauiam Domitillam duxit uxorem, Statilii Capellae equitis R. Sabratensis ex Africa delicatam olim Latinaeque condicionis, sed mox ingenuam et ciuem Rom. reciperatorio iudicio pronuntiatam, patre asserente Flauio Liberale Ferenti genito nec quicquam amplius quam quaestorio scriba. (2) Ex hac liberos tulit Titum et Domitianum et Domitillam. Vxori ac filiae superstes fuit, atque utramque adhuc priuatus amisit. (3) Post uxoris excessum Caenidem, Antoniae libertam et a manu, dilectam quondam sibi reuocauit in contubernium, habuitque etiam imperator paene iustae uxoris loco." },
+      { id: 'suet_vespasien_02', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 1, 1', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'accession au pouvoir et dynastie flavienne', texte: "Rebellione trium principum et caede incertum diu et quasi uagum imperium suscepit firmauitque tandem gens Flauia, obscura illa quidem ac sine ullis maiorum imaginibus, sed tamen rei p. nequaquam paenitenda; constet licet, Domitianum cupiditatis ac saeuitiae merito poenas luisse" },
+      { id: 'suet_vespasien_03', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 5, 9', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'présages et légitimation du pouvoir', texte: "Apud Iudaeam Carmeli dei oraculum consulentem ita confirmauere sortes, ut quidquid cogitaret uolueretque animo, quamlibet magnum, id esse prouenturum pollicerentur; et unus ex nobilibus captiuis Iosephus, cum coiceretur in uincula, constantissime asseuerauit fore ut ab eodem breui solueretur, uerum iam imperatore." },
+      { id: 'suet_vespasien_04', auteur: 'Suétone', oeuvre: 'Vie de Vespasien', reference: 'VIII, 9, 1-2', empereur: 'Vespasien', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'constructions et réorganisation des ordres', texte: "(1) Fecit et noua opera templum Pacis foro proximum, Diuique Claudii in Caelio monte coeptum quidem ab Agrippina, sed a Nerone prope funditus destructum; item amphitheatrum urbe media, ut destinasse compererat Augustum. (2) Amplissimos ordines et exhaustos caede uaria et contaminatos ueteri neglegentia, purgauit suppleuitque recenso senatu et equite, summotis indignissimis et honestissimo quoque Italicorum ac prouincialium allecto." },
+      { id: 'tac_neron_01', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XIII, 25', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: "les violences nocturnes et l'arbitraire impérial", texte: "Q. Volusio P. Scipione consulibus otium foris, foeda domi lascivia, qua Nero itinera urbis et lupanaria et deverticula veste servili in dissimulationem sui compositus pererrabat, comitantibus qui raperent venditioni exposita et obviis vulnera inferrent, adversus ignaros adeo, ut ipse quoque exciperet ictus et ore praeferret. deinde ubi Caesarem esse, qui grassaretur, pernotuit augebanturque iniuriae adversus viros feminasque insignes, et quidam permissa semel licentia sub nomine Neronis inulti propriis cum globis eadem exercebant, in modum captivitatis nox agebatur; Iuliusque Montanus senatorii ordinis, sed qui nondum honorem capessisset, congressus forte per tenebras cum principe, quia vim temptantem acriter reppulerat, deinde adgnitum oraverat, quasi exprobrasset mori adactus est." },
+      { id: 'tac_neron_02', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XV, 37', empereur: 'Néron', theme: 'Caractérisation morale', categorie: 'le luxe et la démesure des banquets impériaux', texte: "Ipse quo fidem adquireret nihil usquam perinde laetum sibi, publicis locis struere convivia totaque urbe quasi domo uti. et celeberrimae luxu famaque epulae fuere, quas a Tigellino paratas ut exemplum referam, ne saepius eadem prodigentia narranda sit. igitur in stagno Agrippae fabricatus est ratem, cui superpositum convivium navium aliarum tractu moveretur. naves auro et ebore distinctae; remigesque exoleti per aetates et scientiam libidinum componebantur. volucres et feras diversis e terris ac animalia maris Oceano abusque petiverat. crepidinibus stagni lupanaria adstabant inlustribus feminis completa, et contra scorta visebantur nudis corporibus. iam gestus motusque obsceni; et postquam tenebrae incedebant, quantum iuxta nemoris et circumjecta tecta consonare cantu et luminibus clarescere." },
+      { id: 'tac_neron_03', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XV, 47', empereur: 'Néron', theme: 'Légitimité impériale', categorie: 'les prodiges et les présages de malheur', texte: "Fine anni vulgantur prodigia imminentium malorum nuntia: vis fulgurum non alias crebrior, et sidus cometes, sanguine inlustri semper [Neroni] expiatum; bicipites hominum aliorumve animalium partus abiecti in publicum aut in sacrificiis, quibus gravidas hostias immolare mos est, reperti. et in agro Placentino viam propter natus vitulus, cui caput in crure esset; secutaque haruspicum interpretatio, parari rerum humanarum aliud caput, sed non fore validum neque occultum, quin in utero repressum aut iter iuxta editum sit" },
+      { id: 'tac_neron_04', auteur: 'Tacite', oeuvre: 'Annales', reference: 'XVI, 21', empereur: 'Néron', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'la persécution de Thrasea Paetus et de Barea Soranus', texte: "Trucidatis tot insignibus viris ad postremum Nero virtutem ipsam excindere concupivit interfecto Thrasea Barea Sorano, olim utrisque infensus et accedentibus causis in Thraseam, quod senatu egressus est cum de Agrippina referretur, ut memoravi, quodque Iuvenalium ludicro parum spectabilem operam praebuerat; eaque offensio altius penetrabat, quia idem Thrasea Patavi, unde ortus erat, ludis cetastis a Troiano Antenore institutis habitu tragico cecinerat. die quoque quo praetor Antistius ob probra in Neronem composita ad mortem damnabatur, mitiora censuit obtinuitque; et cum deum honores Poppaeae decernuntur sponte absens, funeri non interfuerat. quae oblitterari non sinebat Capito Cossutianus, praeter animum ad flagitia praecipitem iniquus Thraseae quod auctoritate eius concidisset, iuvantis Cilicum legatos dum Capitonem repetundarum interrogant" },
+      { id: 'tac_vespasien_01', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'I, 50', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: "réputation et anticipation de l'accession au pouvoir", texte: "Erant qui Vespasianum et arma Orientis augurarentur, et ut potior utroque Vespasianus, ita bellum aliud atque alias cladis horrebant. Et ambigua de Vespasiano fama, solusque omnium ante se principium in melius mutatus est." },
+      { id: 'tac_vespasien_02', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'II, 5', empereur: 'Vespasien', theme: 'Exercice du pouvoir; relations politiques et sociales', categorie: 'qualités militaires et rapport aux soldats', texte: "Vespasianus acer militiae anteire agmen, locum castris capere, noctu diuque consilio ac, si res posceret, manu hostibus obniti, cibo fortuito, veste habituque vix a gregario milite discrepans; Prorsus, si avaritia abesset, antiquis ducibus par." },
+      { id: 'tac_vespasien_03', auteur: 'Tacite', oeuvre: 'Histoires', reference: 'II, 78', empereur: 'Vespasien', theme: 'Légitimité impériale', categorie: 'présages et légitimation du pouvoir', texte: "Nec erat intactus tali superstitione, ut qui mox rerum dominum Seleucum quendam mathematicum rectorem et praescium palam habuerit. Recursabant animo vetera omina : cupressus arbor in agris eius conspicua altitudine resurgens procera et latior virebat. Grande id prosperumque consensu haruspicum et summa claritudo iuveni admodum Vespasiano promissa, sed primo triumphalia et consultatus et Iudaicae victoria decus implesse fidem ominis videbatur : ut haec adeptus est, portendi sibi imperium credebat." },
+      { id: 'tac_vespasien_04', auteur: 'Tacite', oeuvre: 'Annales', reference: 'III, 55', empereur: 'Vespasien', theme: 'Caractérisation morale; exercice du pouvoir', categorie: 'frugalité et réforme des mœurs', texte: "simul novi homines e municipiis et coloniis atque etiam provinciis in senatum crebro adsumpti domesticam parsimoniam intulerunt, et quamquam fortuna vel industria plerique pecuniosam ad senectam pervenirent, mansit tamen prior animus. sed praecipuus adstricti moris auctor Vespasianus fuit, antiquo ipse cultu victuque. obsequium inde in principem et aemulandi amor validior quam poena ex legibus et metus. nisi forte rebus cunctis inest quidam velut orbis, ut quem ad modum temporum vices ita morum vertantur; nec omnia apud priores meliora, sed nostra quoque aetas multa laudis et artium imitanda posteris tulit" }
+    ];
+
+    // ===== CALCUL DES RÉFÉRENCES INTERTEXTUELLES =====
+    function themesOf(entry) {
+      return entry.theme.split(';').map(t => t.trim().toLowerCase());
+    }
+
+    function intertextualLinks(entry) {
+      return CORPUS.filter(other =>
+        other.id !== entry.id &&
+        other.empereur === entry.empereur &&
+        other.auteur !== entry.auteur
+      ).map(other => {
+        const commonThemes = themesOf(entry).filter(t => themesOf(other).includes(t));
+        return { entry: other, score: commonThemes.length, commonThemes };
+      })
+      .filter(l => l.score > 0)
+      .sort((a, b) => b.score - a.score);
+    }
+
+    // ===== RENDU =====
+    const grid = document.getElementById('grid');
+    const tooltip = document.getElementById('tooltip');
+
+    function badgeAuteur(a) {
+      return `<span class="badge auteur-${a === 'Suétone' ? 'suetone' : 'tacite'}">${a}</span>`;
+    }
+    function badgeEmpereur(e) {
+      return `<span class="badge emp-${e === 'Néron' ? 'neron' : 'vespasien'}">${e}</span>`;
+    }
+
+    function renderCards(list) {
+      grid.innerHTML = list.map(e => `
+        <div class="card ${e.empereur === 'Néron' ? 'neron' : 'vespasien'}" data-id="${e.id}">
+          <div class="meta">
+            ${badgeAuteur(e.auteur)}
+            ${badgeEmpereur(e.empereur)}
+            <span class="ref">${e.oeuvre}, ${e.reference}</span>
+          </div>
+          <h3>${e.categorie}</h3>
+          <div class="theme">${e.theme}</div>
+          <div class="texte">${e.texte}</div>
+        </div>
+      `).join('');
+    }
+
+    function showTooltip(card, e) {
+      const links = intertextualLinks(e);
+      const linksHtml = links.length
+        ? links.map(l => `
+          <div class="lien-item">
+            <span class="lien-ref">${l.entry.auteur} — ${l.entry.oeuvre}, ${l.entry.reference}</span><br>
+            <span class="lien-theme">${l.entry.categorie} ${l.commonThemes.length ? '(' + l.commonThemes.join(', ') + ')' : ''}</span>
+          </div>
+        `).join('')
+        : '<div class="aucun-lien">Aucune référence intertextuelle directe (même empereur + thème commun chez l\'autre auteur).</div>';
+
+      tooltip.innerHTML = `
+        <h4>Références intertextuelles — ${e.categorie}</h4>
+        ${linksHtml}
+      `;
+      tooltip.classList.add('visible');
+    }
+
+    function moveTooltip(x, y) {
+      const pad = 15;
+      const rect = tooltip.getBoundingClientRect();
+      let left = x + pad;
+      let top = y + pad;
+      if (left + rect.width > window.innerWidth) left = x - rect.width - pad;
+      if (top + rect.height > window.innerHeight) top = y - rect.height - pad;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('visible');
+    }
+
+    grid.addEventListener('mouseover', ev => {
+      const card = ev.target.closest('.card');
+      if (!card) return;
+      const e = CORPUS.find(c => c.id === card.dataset.id);
+      if (e) showTooltip(card, e);
+    });
+    grid.addEventListener('mousemove', ev => moveTooltip(ev.clientX, ev.clientY));
+    grid.addEventListener('mouseout', ev => {
+      if (!ev.relatedTarget || !ev.relatedTarget.closest('.card')) hideTooltip();
+    });
+
+    grid.addEventListener('click', ev => {
+      const card = ev.target.closest('.card');
+      if (!card) return;
+      const texte = card.querySelector('.texte');
+      const expanded = texte.style.maxHeight && texte.style.maxHeight !== '80px';
+      texte.style.maxHeight = expanded ? '80px' : 'none';
+      texte.style.overflow = expanded ? 'hidden' : 'visible';
+    });
+
+    // ===== FILTRES =====
+    const filterAuteur = document.getElementById('filter-auteur');
+    const filterEmpereur = document.getElementById('filter-empereur');
+    const filterTheme = document.getElementById('filter-theme');
+
+    const allThemes = [...new Set(CORPUS.flatMap(e => e.theme.split(';').map(t => t.trim())))].sort();
+    allThemes.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = t;
+      filterTheme.appendChild(opt);
+    });
+
+    function applyFilters() {
+      const list = CORPUS.filter(e =>
+        (!filterAuteur.value || e.auteur === filterAuteur.value) &&
+        (!filterEmpereur.value || e.empereur === filterEmpereur.value) &&
+        (!filterTheme.value || themesOf(e).includes(filterTheme.value.toLowerCase()))
+      );
+      renderCards(list);
+    }
+
+    filterAuteur.addEventListener('change', applyFilters);
+    filterEmpereur.addEventListener('change', applyFilters);
+    filterTheme.addEventListener('change', applyFilters);
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      filterAuteur.value = '';
+      filterEmpereur.value = '';
+      filterTheme.value = '';
+      applyFilters();
+    });
+
+    renderCards(CORPUS);
+  </script>
+</body>
+</html>

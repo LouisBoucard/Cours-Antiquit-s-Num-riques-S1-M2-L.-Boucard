@@ -141,6 +141,7 @@ Pour Suétone, les identifiants commencent par `suet_` ; pour Tacite, par `tac_`
 ```text
 antiquites-numeriques/
 ├── README.md
+├── visualiseur.html
 ├── data/
 │   ├── corpus_comparatif.csv
 │   ├── corpus_suetone.xml
@@ -151,6 +152,8 @@ antiquites-numeriques/
 └── journal/
     └── suivi.md
 ```
+
+Le fichier `visualiseur.html` est une page web autonome qui présente le corpus sous forme de cartes filtrables. Le survol de souris d'une carte affiche les références intertextuelles (extraits liés par le même empereur et des thèmes communs chez l'autre auteur). Il s'ouvre directement dans un navigateur, sans serveur.
 
 Le dossier `data/` contient les données du corpus dans leurs formats XML-TEI et CSV.
 
@@ -272,3 +275,18 @@ Ces fichiers contribuent à la reproductibilité du travail en rendant explicite
 Le fichier `suivi.md` constitue le journal chronologique du projet. Il consigne les différentes étapes de constitution du corpus, les choix de sélection, les opérations d'encodage, les vérifications effectuées et les décisions méthodologiques.
 
 Il permet de retracer la progression du travail et de rendre compte des interventions humaines et des opérations assistées par intelligence artificielle.
+
+# INFORMATIONS SPECIFIQUES POUR : visualiseur.html
+
+Le fichier `visualiseur.html` est une page web autonome (HTML/CSS/JavaScript, sans dépendance externe) destinée à la consultation du corpus.
+
+## Fonctionnalités
+
+- **Affichage en cartes** : les seize extraits sont présentés sous forme de cartes, avec des codes couleur distincts pour Néron (rouge) et Vespasien (bleu), et des badges pour l'auteur (Suétone ou Tacite).
+- **Références intertextuelles au survol** : lorsque la souris survole une carte, une infobulle affiche les extraits liés par le même empereur et le partage de thèmes communs chez l'autre auteur. Cette fonction permet d'explorer les rapprochements intertextuels entre Suétone et Tacite.
+- **Filtres** : des listes déroulantes permettent de filtrer les cartes par auteur, par empereur et par thème.
+- **Dépliage du texte** : un clic sur une carte déplie le texte latin intégral de l'extrait.
+
+## Choix techniques
+
+Les données du corpus sont embarquées en JSON dans le fichier HTML afin que la page soit entièrement autonome et s'ouvre directement dans un navigateur, sans serveur web. Les données proviennent du fichier `corpus_comparatif.csv` et des fichiers XML-TEI.
