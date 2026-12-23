@@ -1,1 +1,256 @@
 
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr">
+
+  <teiHeader>
+
+    <fileDesc>
+      <titleStmt>
+        <title>Corpus comparatif : Néron et Vespasien chez Tacite</title>
+        <respStmt>
+          <resp>Constitution et encodage du corpus</resp>
+          <name>Projet Antiquités numériques</name>
+        </respStmt>
+      </titleStmt>
+
+      <publicationStmt>
+        <p>Document de travail universitaire.</p>
+      </publicationStmt>
+
+      <sourceDesc>
+        <listBibl>
+
+          <bibl xml:id="tacite_goelzer_histoires_1921">
+            <author>Tacite</author>,
+            <title>Histoires</title>,
+            texte établi et traduit par Henri Goelzer,
+            Paris, Les Belles Lettres, 1921.
+          </bibl>
+
+          <bibl xml:id="tacite_goelzer_annales_1923">
+            <author>Tacite</author>,
+            <title>Annales</title>,
+            texte établi et traduit par Henri Goelzer,
+            Paris, Les Belles Lettres, 1923.
+          </bibl>
+
+          <bibl xml:id="tacite_goelzer_annales_1925">
+            <author>Tacite</author>,
+            <title>Annales</title>,
+            texte établi et traduit par Henri Goelzer,
+            Paris, Les Belles Lettres, 1925.
+          </bibl>
+
+        </listBibl>
+      </sourceDesc>
+    </fileDesc>
+
+    <encodingDesc>
+      <projectDesc>
+        <p>
+          Corpus numérique comparatif consacré aux représentations de Néron
+          et de Vespasien dans les œuvres de Suétone et de Tacite.
+        </p>
+      </projectDesc>
+
+      <editorialDecl>
+        <p>
+          Les extraits latins sont reproduits à partir des éditions utilisées
+          pour la constitution du corpus. Leur orthographe et leur ponctuation
+          sont conservées. Les références bibliographiques et la délimitation
+          des passages ont été vérifiées dans les éditions utilisées.
+        </p>
+      </editorialDecl>
+    </encodingDesc>
+
+    <profileDesc>
+      <langUsage>
+        <language ident="la">Latin</language>
+        <language ident="fr">Français</language>
+      </langUsage>
+    </profileDesc>
+
+  </teiHeader>
+
+  <text>
+    <body>
+
+      <!-- NÉRON -->
+
+      <div type="emperor" xml:id="neron">
+        <head>Néron</head>
+
+        <div type="extract" xml:id="tac_neron_01">
+          <head>Extrait 1 : les violences nocturnes et l'arbitraire impérial</head>
+
+          <bibl corresp="#tacite_goelzer_annales_1923">
+            Tacite, Annales, XIII, 25.
+          </bibl>
+
+          <quote xml:lang="la">
+            Q. Volusio P. Scipione consulibus otium foris, foeda domi lascivia,
+            qua Nero itinera urbis et lupanaria et deverticula veste servili
+            in dissimulationem sui compositus pererrabat, comitantibus qui
+            raperent venditioni exposita et obviis vulnera inferrent, adversus
+            ignaros adeo, ut ipse quoque exciperet ictus et ore praeferret.
+            deinde ubi Caesarem esse, qui grassaretur, pernotuit augebanturque
+            iniuriae adversus viros feminasque insignes, et quidam permissa
+            semel licentia sub nomine Neronis inulti propriis cum globis eadem
+            exercebant, in modum captivitatis nox agebatur; Iuliusque Montanus
+            senatorii ordinis, sed qui nondum honorem capessisset, congressus
+            forte per tenebras cum principe, quia vim temptantem acriter
+            reppulerat, deinde adgnitum oraverat, quasi exprobrasset mori
+            adactus est.
+          </quote>
+        </div>
+
+        <div type="extract" xml:id="tac_neron_02">
+          <head>Extrait 2 : le luxe et la démesure des banquets impériaux</head>
+
+          <bibl corresp="#tacite_goelzer_annales_1925">
+            Tacite, Annales, XV, 37.
+          </bibl>
+
+          <quote xml:lang="la">
+            Ipse quo fidem adquireret nihil usquam perinde laetum sibi, publicis
+            locis struere convivia totaque urbe quasi domo uti. et celeberrimae
+            luxu famaque epulae fuere, quas a Tigellino paratas ut exemplum
+            referam, ne saepius eadem prodigentia narranda sit. igitur in stagno
+            Agrippae fabricatus est ratem, cui superpositum convivium navium
+            aliarum tractu moveretur. naves auro et ebore distinctae; remigesque
+            exoleti per aetates et scientiam libidinum componebantur. volucres
+            et feras diversis e terris ac animalia maris Oceano abusque
+            petiverat. crepidinibus stagni lupanaria adstabant inlustribus
+            feminis completa, et contra scorta visebantur nudis corporibus.
+            iam gestus motusque obsceni; et postquam tenebrae incedebant,
+            quantum iuxta nemoris et circumjecta tecta consonare cantu et
+            luminibus clarescere.
+          </quote>
+        </div>
+
+        <div type="extract" xml:id="tac_neron_03">
+          <head>Extrait 3 : les prodiges et les présages de malheur</head>
+
+          <bibl corresp="#tacite_goelzer_annales_1925">
+            Tacite, Annales, XV, 47.
+          </bibl>
+
+          <quote xml:lang="la">
+            Fine anni vulgantur prodigia imminentium malorum nuntia: vis
+            fulgurum non alias crebrior, et sidus cometes, sanguine inlustri
+            semper [Neroni] expiatum; bicipites hominum aliorumve animalium
+            partus abiecti in publicum aut in sacrificiis, quibus gravidas
+            hostias immolare mos est, reperti. et in agro Placentino viam
+            propter natus vitulus, cui caput in crure esset; secutaque
+            haruspicum interpretatio, parari rerum humanarum aliud caput,
+            sed non fore validum neque occultum, quin in utero repressum
+            aut iter iuxta editum sit
+          </quote>
+        </div>
+
+        <div type="extract" xml:id="tac_neron_04">
+          <head>Extrait 4 : la persécution de Thrasea Paetus et de Barea Soranus</head>
+
+          <bibl corresp="#tacite_goelzer_annales_1925">
+            Tacite, Annales, XVI, 21.
+          </bibl>
+
+          <quote xml:lang="la">
+            Trucidatis tot insignibus viris ad postremum Nero virtutem ipsam
+            excindere concupivit interfecto Thrasea Barea Sorano, olim utrisque
+            infensus et accedentibus causis in Thraseam, quod senatu egressus
+            est cum de Agrippina referretur, ut memoravi, quodque Iuvenalium
+            ludicro parum spectabilem operam praebuerat; eaque offensio altius
+            penetrabat, quia idem Thrasea Patavi, unde ortus erat, ludis
+            cetastis a Troiano Antenore institutis habitu tragico cecinerat.
+            die quoque quo praetor Antistius ob probra in Neronem composita
+            ad mortem damnabatur, mitiora censuit obtinuitque; et cum deum
+            honores Poppaeae decernuntur sponte absens, funeri non interfuerat.
+            quae oblitterari non sinebat Capito Cossutianus, praeter animum
+            ad flagitia praecipitem iniquus Thraseae quod auctoritate eius
+            concidisset, iuvantis Cilicum legatos dum Capitonem repetundarum
+            interrogant
+          </quote>
+        </div>
+      </div>
+
+      <!-- VESPASIEN -->
+
+      <div type="emperor" xml:id="vespasien">
+        <head>Vespasien</head>
+
+        <div type="extract" xml:id="tac_vespasien_01">
+          <head>Extrait 1 : réputation et anticipation de l'accession au pouvoir</head>
+
+          <bibl corresp="#tacite_goelzer_histoires_1921">
+            Tacite, Histoires, I, 50.
+          </bibl>
+
+          <quote xml:lang="la">
+            Erant qui Vespasianum et arma Orientis augurarentur, et ut potior
+            utroque Vespasianus, ita bellum aliud atque alias cladis horrebant.
+            Et ambigua de Vespasiano fama, solusque omnium ante se principium
+            in melius mutatus est.
+          </quote>
+        </div>
+
+        <div type="extract" xml:id="tac_vespasien_02">
+          <head>Extrait 2 : qualités militaires et rapport aux soldats</head>
+
+          <bibl corresp="#tacite_goelzer_histoires_1921">
+            Tacite, Histoires, II, 5.
+          </bibl>
+
+          <quote xml:lang="la">
+            Vespasianus acer militiae anteire agmen, locum castris capere,
+            noctu diuque consilio ac, si res posceret, manu hostibus obniti,
+            cibo fortuito, veste habituque vix a gregario milite discrepans;
+            Prorsus, si avaritia abesset, antiquis ducibus par.
+          </quote>
+        </div>
+
+        <div type="extract" xml:id="tac_vespasien_03">
+          <head>Extrait 3 : présages et légitimation du pouvoir</head>
+
+          <bibl corresp="#tacite_goelzer_histoires_1921">
+            Tacite, Histoires, II, 78.
+          </bibl>
+
+          <quote xml:lang="la">
+            Nec erat intactus tali superstitione, ut qui mox rerum dominum
+            Seleucum quendam mathematicum rectorem et praescium palam habuerit.
+            Recursabant animo vetera omina : cupressus arbor in agris eius
+            conspicua altitudine resurgens procera et latior virebat. Grande
+            id prosperumque consensu haruspicum et summa claritudo iuveni
+            admodum Vespasiano promissa, sed primo triumphalia et consultatus
+            et Iudaicae victoria decus implesse fidem ominis videbatur : ut
+            haec adeptus est, portendi sibi imperium credebat.
+          </quote>
+        </div>
+
+        <div type="extract" xml:id="tac_vespasien_04">
+          <head>Extrait 4 : frugalité et réforme des mœurs</head>
+
+          <bibl corresp="#tacite_goelzer_annales_1923">
+            Tacite, Annales, III, 55.
+          </bibl>
+
+          <quote xml:lang="la">
+            simul novi homines e municipiis et coloniis atque etiam provinciis
+            in senatum crebro adsumpti domesticam parsimoniam intulerunt, et
+            quamquam fortuna vel industria plerique pecuniosam ad senectam
+            pervenirent, mansit tamen prior animus. sed praecipuus adstricti
+            moris auctor Vespasianus fuit, antiquo ipse cultu victuque.
+            obsequium inde in principem et aemulandi amor validior quam poena
+            ex legibus et metus. nisi forte rebus cunctis inest quidam velut
+            orbis, ut quem ad modum temporum vices ita morum vertantur; nec
+            omnia apud priores meliora, sed nostra quoque aetas multa laudis
+            et artium imitanda posteris tulit
+          </quote>
+        </div>
+      </div>
+
+    </body>
+  </text>
+</TEI>
+
