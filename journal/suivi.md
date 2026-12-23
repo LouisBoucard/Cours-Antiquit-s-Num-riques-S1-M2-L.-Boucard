@@ -100,3 +100,17 @@ Les textes latins ont été transcrits et vérifiés à partir des éditions uti
 ### État d'avancement
 
 Le corpus de Tacite est désormais constitué et encodé. Les deux fichiers XML réunissent ainsi seize unités d'extraits, réparties également entre les deux auteurs et entre les deux empereurs étudiés.
+
+## 24 décembre 2026 — Finalisation de la documentation au format CSV.
+
+Après la constitution des deux corpus XML-TEI consacrés à Suétone et à Tacite, le fichier `corpus_comparatif.csv` a été renseigné afin de disposer d'un index transversal des seize extraits.
+
+Le fichier rassemble huit entrées pour chaque auteur, réparties entre Néron et Vespasien. Il comporte douze colonnes : identifiant, auteur, œuvre, référence, empereur, thème, catégorie, sous-catégorie, texte latin, traduction, commentaire et certitude. Le séparateur utilisé est le point-virgule et l'encodage est UTF-8.
+
+Les identifiants du CSV permettent de retrouver les passages correspondants dans les fichiers XML-TEI. Les champs non renseignés ont été laissés vides, sans ajout d'informations non établies.
+
+Les vérifications philologiques et bibliographiques des deux corpus ont été achevées : références antiques, délimitation des passages et transcription des textes latins ont été contrôlées à partir des éditions utilisées. La cohérence des données entre les fichiers XML-TEI et le fichier CSV a également été vérifiée.
+
+Enfin, le fichier `README.md` a été repris afin de présenter l'organisation du dépôt, les sources bibliographiques, les choix méthodologiques, les formats de données et les opérations réalisées. La contribution de Mistral à l'élaboration de l'encodage XML-TEI y est explicitement mentionnée, en distinguant cette assistance du travail de vérification et de correction humaine.
+
+À ce stade, le corpus comparatif, son index CSV et sa documentation générale sont constitués.
