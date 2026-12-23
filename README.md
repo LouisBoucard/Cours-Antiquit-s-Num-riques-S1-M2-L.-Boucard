@@ -147,8 +147,10 @@ antiquites-numeriques/
 │   ├── corpus_suetone.xml
 │   └── corpus_tacite.xml
 ├── prompts/
+│   ├── prompt_analyse.md
+│   ├── prompt_balisage.md
 │   ├── prompt_classification.md
-│   └── prompt_balisage.md
+│   └── prompt_traduction.md
 └── journal/
     └── suivi.md
 ```
@@ -157,7 +159,12 @@ Le fichier `visualiseur.html` est une page web autonome qui présente le corpus 
 
 Le dossier `data/` contient les données du corpus dans leurs formats XML-TEI et CSV.
 
-Le dossier `prompts/` rassemble les instructions utilisées pour les opérations d'assistance par intelligence artificielle.
+Le dossier `prompts/` rassemble les instructions utilisées pour les opérations d'assistance par intelligence artificielle :
+
+- `prompt_balisage.md` : encodage XML-TEI des extraits ;
+- `prompt_classification.md` : classification thématique des extraits ;
+- `prompt_traduction.md` : proposition de traductions françaises des textes latins (assistant Mistral, relecture philologique requise) ;
+- `prompt_analyse.md` : aide à la rédaction d'analyses des passages selon les axes thématiques du projet.
 
 Le dossier `journal/` conserve le suivi chronologique du travail.
 
@@ -283,10 +290,11 @@ Le fichier `visualiseur.html` est une page web autonome (HTML/CSS/JavaScript, sa
 ## Fonctionnalités
 
 - **Affichage en cartes** : les seize extraits sont présentés sous forme de cartes, avec des codes couleur distincts pour Néron (rouge) et Vespasien (bleu), et des badges pour l'auteur (Suétone ou Tacite).
-- **Références intertextuelles au survol** : lorsque la souris survole une carte, une infobulle affiche les extraits liés par le même empereur et le partage de thèmes communs chez l'autre auteur. Cette fonction permet d'explorer les rapprochements intertextuels entre Suétone et Tacite.
+- **Traduction française en regard du latin** : chaque carte présente le texte latin et, à côté, une traduction française. Ces traductions sont des **propositions réalisées avec l'assistance de Mistral** (mention « trad. Mistral » sur les cartes et dans la fenêtre d'analyse) ; elles sont destinées à être relues et validées philologiquement. Le prompt correspondant est documenté dans `prompts/prompt_traduction.md`.
+- **Références intertextuelles au survol de la référence** : lorsque la souris survole la **référence complète** d'un extrait (par exemple « Vie de Néron, 15, 3-4 »), une infobulle affiche les extraits liés par le même empereur et le partage de thèmes communs chez l'autre auteur. Cette fonction permet d'explorer les rapprochements intertextuels entre Suétone et Tacite.
+- **Fenêtre d'analyse au clic** : un clic sur le bloc texte latin / traduction ouvre une fenêtre présentant le texte latin, la traduction française et un **espace d'analyse à compléter**. Les analyses saisies sont enregistrées localement dans le navigateur de l'utilisateur (localStorage).
 - **Filtres** : des listes déroulantes permettent de filtrer les cartes par auteur, par empereur et par thème.
-- **Dépliage du texte** : un clic sur une carte déplie le texte latin intégral de l'extrait.
 
 ## Choix techniques
 
-Les données du corpus sont embarquées en JSON dans le fichier HTML afin que la page soit entièrement autonome et s'ouvre directement dans un navigateur, sans serveur web. Les données proviennent du fichier `corpus_comparatif.csv` et des fichiers XML-TEI.
+Les données du corpus sont embarquées en JSON dans le fichier HTML afin que la page soit entièrement autonome et s'ouvre directement dans un navigateur, sans serveur web. Les données proviennent du fichier `corpus_comparatif.csv` et des fichiers XML-TEI. La page peut être publiée statiquement avec GitHub Pages (Settings → Pages → Deploy from a branch, branche `main`, dossier `/ (root)`).
