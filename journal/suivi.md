@@ -33,7 +33,7 @@ délimitation précise des références bibliographiques.
 
 ### Travail réalisé
 
-Création et structuration du fichier `data/corpus_suetone.xml` selon les principes de l'encodage TEI.
+Création et structuration du fichier `data/corpus_suetone.xml` selon les principes de l'encodage TEI avec l'aide de Mistral.
 
 Le fichier rassemble les huit unités de sélection consacrées à Néron et à Vespasien, réparties équitablement entre les deux empereurs.
 
@@ -57,3 +57,46 @@ Cette première structuration permet de disposer d'un corpus XML organisé. Elle
 ### État d'avancement
 
 Fichier `data/corpus_suetone.xml` créé et enregistré sur GitHub. Vérification philologique et bibliographique encore à effectuer.
+
+## 23 décembre 2026 — Constitution et encodage du corpus de Tacite
+
+La deuxième étape de constitution du corpus a été consacrée à Tacite. À la suite du travail réalisé la veille sur Suétone, huit extraits ont été sélectionnés et encodés : quatre passages consacrés à Néron et quatre à Vespasien, toujours à l'aide de Mistral.
+
+### Sélection des extraits
+
+Les passages retenus sont les suivants :
+
+**Néron :**
+- *Annales*, XIII, 25 ;
+- *Annales*, XV, 37 ;
+- *Annales*, XV, 47 ;
+- *Annales*, XVI, 21.
+
+**Vespasien :**
+- *Histoires*, I, 50 ;
+- *Histoires*, II, 5 ;
+- *Histoires*, II, 78 ;
+- *Annales*, III, 55.
+
+La sélection couvre plusieurs dimensions de la représentation des deux empereurs : exercice du pouvoir, rapports avec les élites politiques, comportement moral, légitimité impériale et rapports avec l'armée.
+
+### Références bibliographiques
+
+Les textes ont été rattachés aux éditions établies et traduites par Henri Goelzer, publiées aux Belles Lettres :
+- *Histoires*, 1921 ;
+- *Annales*, 1923 ;
+- *Annales*, 1925.
+
+Ces références ont été intégrées directement dans l'en-tête bibliographique du fichier TEI.
+
+### Encodage et organisation des données
+
+Le fichier `data/corpus_tacite.xml` a été constitué en reprenant la structure adoptée pour le corpus de Suétone. Il comprend un en-tête TEI, une description des sources, les informations linguistiques et deux divisions correspondant aux empereurs étudiés.
+
+Chaque extrait dispose d'un identifiant XML propre et d'une référence bibliographique reliée à l'entrée correspondante de l'en-tête au moyen de l'attribut `corresp`.
+
+Les textes latins ont été transcrits et vérifiés à partir des éditions utilisées. Les corrections nécessaires ont été intégrées avant l'enregistrement du fichier dans le dépôt GitHub.
+
+### État d'avancement
+
+Le corpus de Tacite est désormais constitué et encodé. Les deux fichiers XML réunissent ainsi seize unités d'extraits, réparties également entre les deux auteurs et entre les deux empereurs étudiés.
