@@ -52,9 +52,7 @@
       <editorialDecl>
         <p>
           Les extraits latins sont reproduits à partir des textes transmis
-          pour la constitution du corpus. Leur orthographe et leur ponctuation
-          sont conservées. Les références bibliographiques et la délimitation
-          des passages doivent être contrôlées dans les éditions utilisées.
+          pour la constitution du corpus.
         </p>
       </editorialDecl>
     </encodingDesc>
@@ -134,8 +132,7 @@
           </quote>
 
           <note type="editorial">
-            L'extrait est conservé dans la forme transmise. Sa délimitation
-            reste à vérifier : le texte se termine par un point-virgule.
+            L'extrait est conservé dans la forme transmise. L'extrait ne couvre pas la fin du texte et se termine au point-virgule.
           </note>
         </div>
 
